@@ -1903,6 +1903,15 @@ h1, h2, h3, h4, h5, h6 {
     .navbar {
         padding: 15px 0;
     }
+
+    .hero {
+        background-image: url('img/fazenda_ddr/Faixada_fazenda_celular.webp');
+        background-position: center;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(180deg, rgba(23, 24, 27, 0.88) 0%, rgba(23, 24, 27, 0.72) 55%, rgba(23, 24, 27, 0.5) 100%);
+    }
     
     .hero-title {
         font-size: 40px;
