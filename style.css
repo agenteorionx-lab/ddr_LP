@@ -400,20 +400,52 @@ h1, h2, h3, h4, h5, h6 {
     .hero-stats-container {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
+        gap: 14px;
     }
     .stat-divider {
         display: none;
     }
+    .stat-highlight-item {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(74, 222, 128, 0.18);
+        border-radius: 14px;
+        padding: 18px 14px;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+    }
+    .stat-icon-glow {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+        border-radius: 10px;
+    }
+    .stat-number {
+        font-size: 22px;
+    }
+    .stat-number small {
+        font-size: 14px;
+    }
+    .stat-label {
+        font-size: 12.5px;
+        line-height: 1.3;
+    }
 }
 
 @media (max-width: 576px) {
+    .hero-stats-bar {
+        padding: 22px 0;
+    }
     .hero-stats-container {
-        grid-template-columns: 1fr;
-        gap: 18px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    .stat-highlight-item {
+        padding: 16px 10px;
     }
     .stat-number {
-        font-size: 28px;
+        font-size: 20px;
     }
 }
 
