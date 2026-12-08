@@ -501,8 +501,9 @@
                 </p>
             </div>
 
-            <!-- Grade com os 3 Cards de Produtos -->
-            <div class="grid grid-3-cols product-showcase-grid">
+            <!-- Grade com os 3 Cards de Produtos (Carrossel no celular) -->
+            <div class="product-showcase-wrapper">
+                <div class="grid grid-3-cols product-showcase-grid" id="productsTrack">
                 <!-- Card 1: Fortepirol -->
                 <div class="product-pillar-card">
                     <div class="pillar-card-media">
@@ -580,6 +581,16 @@
                         </div>
                     </div>
                 </div>
+                </div>
+                <div class="mobile-carousel-nav" aria-label="Navegar pelos produtos">
+                    <button type="button" class="testimonials-nav-btn" id="productsPrev" aria-label="Produto anterior">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <span class="mobile-carousel-hint">Deslize para ver todos</span>
+                    <button type="button" class="testimonials-nav-btn" id="productsNext" aria-label="Próximo produto">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
             </div>
         </div>
     </section>
@@ -622,7 +633,7 @@
                 </p>
             </div>
 
-            <div class="grid grid-3-cols youtube-embed-grid-3">
+            <div class="grid grid-3-cols youtube-embed-grid-3" id="depoVideosTrack">
                 <!-- Depoimento YouTube 1 -->
                 <div class="youtube-embed-card js-yt-facade" data-yt-id="SAqZaAs9_vc">
                     <div class="youtube-embed-frame">
@@ -652,6 +663,15 @@
                         </button>
                     </div>
                 </div>
+            </div>
+            <div class="mobile-carousel-nav is-dark" aria-label="Navegar pelos vídeos de depoimentos">
+                <button type="button" class="testimonials-nav-btn js-carousel-prev" data-target="depoVideosTrack" aria-label="Vídeo anterior">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <span class="mobile-carousel-hint">Deslize para ver todos</span>
+                <button type="button" class="testimonials-nav-btn js-carousel-next" data-target="depoVideosTrack" aria-label="Próximo vídeo">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
             </div>
         </div>
     </section>
@@ -954,10 +974,6 @@
             <div class="grid grid-2-cols align-center">
                 <div class="visual-wrapper">
                     <div class="about-visual-box">
-                        <div class="experience-badge">
-                            <h3>+15</h3>
-                            <p>Anos de Experiência</p>
-                        </div>
                         <img src="img/fazenda_ddr/ddr_drone.webp" alt="Vista aérea da Fazenda DDR Agroflorestal em Vilhena - RO" class="about-img" loading="lazy" decoding="async">
                     </div>
                 </div>
@@ -967,17 +983,7 @@
                     <p class="section-text">
                         Em 1983, <strong>Donizete</strong> e sua esposa <strong>Rose</strong> chegaram a Rondônia trazendo determinação e amor pela terra. Formado pelo Colégio Agrícola de Uberlândia (atual IFTM), com passagem pela Secretaria de Agricultura de Porto Velho e <strong>7 anos de atuação na EMBRAPA</strong>, Donizete soma mais de 15 anos de experiência no agronegócio — unindo pesquisa aplicada e sustentabilidade para produzir o <strong>Fortepirol</strong>, óleo essencial, carvão vegetal, mudas e mel de eucalipto.
                     </p>
-                    <div class="stats-row">
-                        <div class="stat-card">
-                            <h3>7 Anos</h3>
-                            <p>De experiência na EMBRAPA</p>
-                        </div>
-                        <div class="stat-card">
-                            <h3>100%</h3>
-                            <p>Ciclo Sustentável & Ecológico</p>
-                        </div>
-                    </div>
-                    <div class="section-action">
+                    <div class="section-action" style="margin-top: 28px;">
                         <a href="nossa-historia.html" class="btn btn-primary">
                             Conhecer nossa História completa <i class="fa-solid fa-arrow-right"></i>
                         </a>
@@ -998,7 +1004,7 @@
                 </p>
             </div>
 
-            <div class="grid grid-3-cols youtube-embed-grid-3">
+            <div class="grid grid-3-cols youtube-embed-grid-3" id="bastidoresVideosTrack">
                 <!-- Vídeo YouTube 1 -->
                 <div class="youtube-embed-card js-yt-facade" data-yt-id="p_V2Q_fDhf0">
                     <div class="youtube-embed-frame">
@@ -1028,6 +1034,15 @@
                         </button>
                     </div>
                 </div>
+            </div>
+            <div class="mobile-carousel-nav is-dark" aria-label="Navegar pelos vídeos institucionais">
+                <button type="button" class="testimonials-nav-btn js-carousel-prev" data-target="bastidoresVideosTrack" aria-label="Vídeo anterior">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <span class="mobile-carousel-hint">Deslize para ver todos</span>
+                <button type="button" class="testimonials-nav-btn js-carousel-next" data-target="bastidoresVideosTrack" aria-label="Próximo vídeo">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
             </div>
         </div>
     </section>
@@ -1367,6 +1382,27 @@
                 testimonialsTrack.scrollBy({ left: getTestimonialStep(), behavior: 'smooth' });
             });
         }
+
+        // Carrossel mobile dos 3 produtos principais (#produtos)
+        const productsTrack = document.getElementById('productsTrack');
+        const productsPrev = document.getElementById('productsPrev');
+        const productsNext = document.getElementById('productsNext');
+        if (productsTrack && productsPrev && productsNext) {
+            const getProdStep = () => Math.max(productsTrack.clientWidth * 0.85, 260);
+            productsPrev.addEventListener('click', () => productsTrack.scrollBy({ left: -getProdStep(), behavior: 'smooth' }));
+            productsNext.addEventListener('click', () => productsTrack.scrollBy({ left: getProdStep(), behavior: 'smooth' }));
+        }
+
+        // Carrosséis mobile para vídeos do YouTube
+        document.querySelectorAll('.js-carousel-prev, .js-carousel-next').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const track = document.getElementById(btn.dataset.target);
+                if (!track) return;
+                const step = Math.max(track.clientWidth * 0.85, 260);
+                const dir = btn.classList.contains('js-carousel-prev') ? -1 : 1;
+                track.scrollBy({ left: dir * step, behavior: 'smooth' });
+            });
+        });
 
         // Player YouTube (Thumbnail -> Embed em HTTP/HTTPS ou abre YouTube em file:// para evitar Erro 153)
         document.querySelectorAll('.js-yt-facade').forEach(card => {

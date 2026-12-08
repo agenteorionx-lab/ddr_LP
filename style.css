@@ -868,11 +868,40 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: 0 8px 18px rgba(12, 125, 40, 0.35);
 }
 
+.mobile-carousel-nav {
+    display: none;
+}
+
 @media (max-width: 992px) {
     .product-showcase-grid {
-        grid-template-columns: 1fr;
-        max-width: 500px;
-        margin: 0 auto;
+        display: flex;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        max-width: 100%;
+        padding: 4px 2px 14px 2px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    .product-showcase-grid::-webkit-scrollbar {
+        display: none;
+    }
+    .product-showcase-grid .product-pillar-card {
+        flex: 0 0 84%;
+        scroll-snap-align: center;
+    }
+    .mobile-carousel-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 12px;
+    }
+    .mobile-carousel-hint {
+        font-size: 12.5px;
+        color: #6b7280;
+        font-weight: 500;
     }
 }
 
@@ -1956,6 +1985,21 @@ h1, h2, h3, h4, h5, h6 {
     .section-title {
         font-size: 30px;
     }
+
+    .section-cta {
+        padding: 56px 0;
+    }
+
+    .cta-title {
+        font-size: 28px;
+        line-height: 1.25;
+        margin-bottom: 14px;
+    }
+
+    .cta-text {
+        font-size: 15.5px;
+        margin-bottom: 24px;
+    }
     
     .experience-badge {
         position: relative;
@@ -2414,6 +2458,29 @@ h1, h2, h3, h4, h5, h6 {
 
 .youtube-embed-grid-3 {
     gap: 24px;
+}
+
+@media (max-width: 992px) {
+    .youtube-embed-grid-3 {
+        display: flex;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        padding: 4px 2px 14px 2px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    .youtube-embed-grid-3::-webkit-scrollbar {
+        display: none;
+    }
+    .youtube-embed-grid-3 .youtube-embed-card {
+        flex: 0 0 86%;
+        scroll-snap-align: center;
+    }
+    .mobile-carousel-nav.is-dark .mobile-carousel-hint {
+        color: #cbd5e1;
+    }
 }
 
 .youtube-embed-card {
